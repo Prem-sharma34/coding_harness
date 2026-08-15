@@ -1,12 +1,12 @@
-from functions.get_files_info import get_files_info
-from functions.get_file_content import get_file_content
+
+from functions.write_file import write_file
 def main():
     working_dir = "calculator"
-    print(get_file_content(working_dir, "lorem.txt"))
-    print(get_file_content(working_dir, "main.py"))
-    print(get_file_content(working_dir, "pkg/calculator.py"))
-    print(get_file_content(working_dir, "/bin/cat.py"))
-    print(get_file_content(working_dir, "pkg/newmain.py"))
+
+    # print(write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum"))
+    # write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet")
+    print(write_file("calculator", "/tmp/temp.txt", "this should not be allowed"))
+    print(write_file( working_dir, "/pkg2/temp.txt", "this should not be allowed"))
 
 
 
