@@ -4,6 +4,10 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from functions.get_files_info import get_files_info , schema_get_files_info
+from functions.get_file_content import schema_get_file_content
+from functions.run_python_file import schema_run_python_file
+from functions.write_file import schema_write_file
+from call_function import call_function
 
 load_dotenv()
 
@@ -36,6 +40,10 @@ def main():
                 When a user asks a question or makes a request, make a function call plan. You can perform the following operations:
 
                 - List files and directories
+                - Read file contents
+                - Execute Python files with optional arguments
+                - Write or overwrite files
+
 
                 All paths you provide should be relative to the working directory. You do not need to specify the working directory in your function calls as it is automatically injected for security reasons.
     """
@@ -48,6 +56,9 @@ def main():
     available_functions = types.Tool(
         function_declarations=[
             schema_get_files_info,
+            schema_write_file,
+            schema_get_file_content,
+            schema_run_python_file,
         ]
     )
 
@@ -58,35 +69,44 @@ def main():
         system_instruction=system_prompt,
     )
 
+    MAX_ITERATIONS = 20
+    
+    for i in range(0,MAX_ITERATIONS):
 
-    # print(f"Config: {config}")
+        # print(f"Config: {config}")
 
-    response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
-        contents=messages,
-        config=config,
-    )
+        response = client.models.generate_content(
+            model="gemini-3.1-flash-lite",
+            contents=messages,
+            config=config,
+        )
 
 
 
-    # print(f"Response: {response}")
+        # print(f"Response: {response}")
 
+            
+        if verbose_flag:
+            print(f"User prompt: {prompt}")
+            print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
+            print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
+
+        if response.candidates:
+            for candidate in response.candidates:
+                if candidate is None or candidate.content is None:
+                    continue
+                messages.append(candidate.content)
         
-    if verbose_flag:
-        print(f"User prompt: {prompt}")
-        print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
-        print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 
-
-    if response.function_calls:
-        for function_call_part in response.function_calls:
-            print(f"Calling function: {function_call_part.name}({function_call_part.args})")
-    else:    
-        print(response.text)
-
-    if response is None or response.usage_metadata is None:
-        print("response is malfunctioned")
-        return
+        if response.function_calls:
+            for function_call_part in response.function_calls:
+                result = call_function(function_call_part, verbose_flag)
+                messages.append(result)
+             
+        else: 
+            # final agent text message   
+            print(response.text)
+            return
 
 
 
