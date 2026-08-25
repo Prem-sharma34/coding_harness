@@ -8,6 +8,7 @@ from functions.get_file_content import schema_get_file_content
 from functions.run_python_file import schema_run_python_file
 from functions.write_file import schema_write_file
 from call_function import call_function
+from functions.web_search import schema_web_search
 
 load_dotenv()
 
@@ -59,6 +60,7 @@ def main():
             schema_write_file,
             schema_get_file_content,
             schema_run_python_file,
+            schema_web_search
         ]
     )
 
@@ -86,7 +88,7 @@ def main():
         # print(f"Response: {response}")
 
             
-        if verbose_flag:
+        if verbose_flag is True:
             print(f"User prompt: {prompt}")
             print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
             print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
