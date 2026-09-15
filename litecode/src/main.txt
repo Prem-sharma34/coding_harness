@@ -1,0 +1,5 @@
+/**This is will contain the explanation of the each implementation in main.py**\
+
+- we have to focus on building this which reassemble a high cohension and low couple design 
+- we are using google-genai as mainly for gemini api calling and few other area where it's required 
+- except you keep things independent and focus on performance

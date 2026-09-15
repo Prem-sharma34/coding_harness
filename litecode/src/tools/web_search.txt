@@ -1,0 +1,13 @@
+- Search the web. Not a repo tool.
+- Arg: query. Returns up to 5 title/url/snippet hits.
+- DuckDuckGo HTML via requests. No Gemini in this file.
+- Dispatcher does not inject working_directory.
+
+Rating: 7/10
+
+Suggestions for Improvement:
+1. Robust HTML Parsing: Regex parsing of HTML (`_TITLE` and `_SNIPPET`) can be brittle if DuckDuckGo updates their markup/class names. Using a lightweight HTML parser or BeautifulSoup (if available) or more resilient regex could improve reliability.
+2. DuckDuckGo GET vs POST: DuckDuckGo HTML endpoint (`https://html.duckduckgo.com/html/`) typically accepts GET requests (`params={"q": query}`) as well as POST. Using GET or supporting both can be more standard.
+3. User-Agent string: The current User-Agent (`"Mozilla/5.0"`) is very generic and could occasionally get blocked or rate-limited by search engines. A more descriptive User-Agent or allowing configuration would be robust.
+4. Return Structured Data: Currently `web_search` returns a formatted string. If callers want structured data (lists of dicts/tuples), returning structured data or providing a helper function would make the tool more versatile for programmatic use.
+

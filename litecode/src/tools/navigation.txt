@@ -1,0 +1,11 @@
+- Keep the implementation easy to read. Simple code is easy to debug.
+
+- Three tools. The model picks the job:
+  - list: what’s in this folder
+  - glob: which files match this name
+  - grep: which lines match this string
+
+- glob and grep wrap ripgrep with a fixed argv. Not a free-form shell command.
+- Search results are capped (LIMIT = 100) so they do not flood the model.
+- Paths stay inside the working directory (resolve + relative_to).
+- No repo map, embeddings, or symbols in this tool.

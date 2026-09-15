@@ -1,0 +1,9 @@
+- Run a shell command after an edit to see if it worked (tests, builds, git).
+- Args: command, optional cwd (relative to the working directory), optional timeout (default 30s, max 120s).
+- Output: exit_code, timed_out, truncated, then stdout and stderr.
+- Non-zero exit is a result, not a crash. Empty command is an error.
+- Each call is a new bash -c process. cwd does not persist; pass cwd instead of cd.
+- Same path jail as read (resolve + relative_to). cwd must be a directory inside the working directory.
+- Timeout kills the process group. Output over 10k chars is cut from the end (failures sit at the tail).
+- File facts belong to read / list / glob / grep. Do not use this as cat / ls / find.
+- No allowlist, sandbox, or persistent shell in this pass.

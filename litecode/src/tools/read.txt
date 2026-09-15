@@ -1,0 +1,5 @@
+- Read a text file after list/glob/grep have found an address.
+- Args: path, optional 1-indexed offset, optional limit (default 200).
+- Output: N: line, then EOF or Use offset=K.
+- Refuse directories (use list) and binaries (NUL in a sample).
+- Same path jail as navigation. No images, no Did you mean.

@@ -1,0 +1,5 @@
+- Exact search/replace. Default: old_string must match once.
+- replace_all=true replaces every occurrence.
+- Empty old_string creates a new file (fails if it exists).
+- Do not copy read's N: prefixes into old_string.
+- Same path jail as read. No fuzzy matching.
