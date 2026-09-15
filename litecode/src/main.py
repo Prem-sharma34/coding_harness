@@ -20,6 +20,7 @@ load_dotenv()
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY")
+    model_name = os.environ.get("MODEL_NAME")
     client = genai.Client(api_key=api_key)
 
     verbose_flag = len(sys.argv) == 2 and sys.argv[1] == "--verbose"
@@ -72,7 +73,7 @@ All paths you provide should be relative to the working directory. You do not ne
         response = generate_content(
             client,
             limiter,
-            model="gemini-3.5-flash-lite",
+            model=model_name,
             contents=messages,
             config=config,
         )
