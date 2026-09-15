@@ -150,10 +150,3 @@ uv run python -m unittest discover -s litecode/tests -v
 └── README.md
 ```
 
-## Limitations
-
-- The model name is hardcoded (`gemini-3.5-flash-lite`).
-- The agent stops after 20 tool-using turns even if the task is unfinished.
-- `bash` has no command allowlist and no persistent shell.
-- `glob` and `grep` fail if ripgrep is not installed.
-- `web_search` depends on DuckDuckGo HTML markup and may return no results if that page changes.
